@@ -1,5 +1,6 @@
 // Core Variables
 let count = 0;
+let increasePerClick = 500;
 
 // References
 const text = document.getElementById("text");
@@ -8,13 +9,18 @@ const button = document.getElementById("button0");
 // Events
 button.addEventListener("click", () => {
   changeText();
-  increaseNumber();
+  increaseNumber(increasePerClick);
   updateNumber();
 });
 
+button.addEventListener("mouseover", () => {
+  console.log("mouseover");
+});
+
+
 // Functions
-function increaseNumber() {
-  count += 1;
+function increaseNumber(increment) {
+  count += increment;
 }
 
 function updateNumber() {
