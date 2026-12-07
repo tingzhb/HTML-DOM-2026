@@ -42,9 +42,20 @@ function changeText() {
 function scoreCheck() {
   if (count >= winningScore) {
     text.innerText = "You win!";
+    button.disabled = true;
+    text.style.color = "green";
+  } else if (count >= 7500) {
+    text.style.color = "red";
+  } else if (count >= 5000) {
+    text.style.color = "orange";
+  } else if (count >= 2500) {
+    text.style.color = "blue";
   }
 }
 
 function resetGame() {
   count = 0;
+  button.disabled = false;
+  button.innerText = "Click Me";
+  text.style.color = "black";
 }
